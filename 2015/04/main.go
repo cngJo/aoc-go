@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -29,6 +30,7 @@ func day2(input []byte) int {
 func solveForZeroDigits(input []byte, n int) int {
 	base := string(input)
 	sample := 1
+	prefix := strings.Repeat("0", n)
 
 	for {
 		input := fmt.Sprintf("%s%d", base, sample)
@@ -36,17 +38,10 @@ func solveForZeroDigits(input []byte, n int) int {
 
 		enc := hex.EncodeToString(check[:])
 
-		valid := true
-
-		for i := 0; i < n; i++ {
-			if enc[i] != '0' {
-				valid = false
-			}
-		}
-
-		if valid {
+		if strings.HasPrefix(enc, prefix) {
 			break
 		}
+
 		sample++
 	}
 
