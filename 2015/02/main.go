@@ -16,6 +16,8 @@ func main() {
 	rows := strings.Split(string(b), "\n")
 
 	paperTotal := 0
+	ribbonTotal := 0
+
 	for _, r := range rows {
 		p := strings.Split(r, "x")
 
@@ -34,12 +36,21 @@ func main() {
 			log.Printf("error: cannot parse input. Unexpected %s for integer.", p[2])
 		}
 
-		smalletSide := min(l*w, w*h, h*l)
+		surfaceMin := min(l*w, w*h, h*l)
 		s := 2*l*w + 2*w*h + 2*h*l
 
-		paperTotal += s + smalletSide
+		sideMax := max(l, w, h)
+		sideTotal := l + w + h
+
+		// the two shortest sides added up twice.
+		shortestDistance := (sideTotal - sideMax) * 2
+		volume := l * w * h
+
+		ribbonTotal += volume + shortestDistance
+
+		paperTotal += s + surfaceMin
 	}
 
 	log.Printf("Day1: %d", paperTotal)
-
+	log.Printf("Day2: %d", ribbonTotal)
 }
