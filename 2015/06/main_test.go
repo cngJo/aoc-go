@@ -41,3 +41,39 @@ func Test_Day1(t *testing.T) {
 		})
 	}
 }
+
+func Test_Day2(t *testing.T) {
+	tests := []struct {
+		name         string
+		instructions []string
+		exp          int
+	}{
+		{"turn on then toggle", []string{
+			"turn on 0,0 through 999,0",
+			"toggle 0,0 through 999,0",
+		}, 3000},
+		{"center 4 lights", []string{"toggle 499,499 through 500,500"}, 8},
+		{"turn on one light", []string{"turn on 0,0 through 0,0"}, 1},
+		{"toggle every light", []string{"toggle 0,0 through 999,999"}, 2_000_000},
+		{"no negative light level", []string{
+			"turn on 0,0 through 999,0",
+			"turn off 0,0 through 999,0",
+			"turn off 0,0 through 999,0",
+		}, 0},
+		{"turn on, toggle, and turn off", []string{
+			"turn on 0,0 through 999,0",
+			"toggle 0,0 through 999,0",
+			"turn off 0,0 through 999,0",
+		}, 2000},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			actual := day2(tt.instructions)
+
+			if actual != tt.exp {
+				t.Fatalf("got=%d, exp=%d\n", actual, tt.exp)
+			}
+		})
+	}
+}
