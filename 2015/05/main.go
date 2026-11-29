@@ -26,19 +26,18 @@ func containsDuplicateChars(b []byte) bool {
 // It contains a pair of any two letters that appears at least twice in the string without overlapping,
 // like xyxy (xy) or aabcdefgaa (aa), but not like aaa (aa, but it overlaps).
 func containsPairsOfTwoLetters(b []byte) bool {
-	var found map[string]int = make(map[string]int)
+	var found = make(map[string]int)
 
 	for i := 0; i < len(b)-1; i++ {
-		pair := string(b[i]) + string(b[i+1])
-		val, ok := found[pair]
-		if ok {
-			// ok == found in map
-			if val <= i-2 {
+		pair := string(b[i : i+2])
+		
+		if pos, ok := found[pair]; ok {
+			if i-pos >= 2 {
 				return true
 			}
-			continue
+		} else {
+			found[pair] = i
 		}
-		found[pair] = i
 	}
 
 	return false
