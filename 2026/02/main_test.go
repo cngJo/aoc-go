@@ -43,3 +43,21 @@ func Test_Day1(t *testing.T) {
 		}
 	}
 }
+
+func Test_Day2(t *testing.T) {
+	tests := []struct {
+		prog string
+		exp  int
+	}{
+		{"vrvbvg", 33},
+		{"groovyyoyo", 55},
+		{"roygbvroygbvroygbv", 103},
+	}
+
+	for _, tt := range tests {
+		actual := day2([]byte(tt.prog))
+		if actual != tt.exp {
+			t.Fatalf("Programm %s expected to travel a distance of %d but got %d.", tt.prog, tt.exp, actual)
+		}
+	}
+}
